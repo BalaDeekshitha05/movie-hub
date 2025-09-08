@@ -1,0 +1,93 @@
+<div class="container my-5">
+    <h1 class="text-center mb-4">Select Snacks & Beverages</h1>
+    <div class="row" id="snacks-list">
+        <!-- Snacks and juices items -->
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card h-100">
+                <img src="https://placehold.co/200x200" alt="Popcorn (Large)" class="card-img-top" />
+                <div class="card-body">
+                    <h5 class="card-title">Popcorn (Large)</h5>
+                    <p class="card-text">$5</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            class="form-control w-50 snack-qty"
+                            data-price="5"
+                            data-name="Popcorn (Large)"
+                        />
+                        <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card h-100">
+                <img src="https://placehold.co/200x200" alt="Nachos" class="card-img-top" />
+                <div class="card-body">
+                    <h5 class="card-title">Nachos</h5>
+                    <p class="card-text">$4</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            class="form-control w-50 snack-qty"
+                            data-price="4"
+                            data-name="Nachos"
+                        />
+                        <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Add more snacks and juices similarly -->
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card h-100">
+                <img src="https://placehold.co/200x200" alt="Soda (Large)" class="card-img-top" />
+                <div class="card-body">
+                    <h5 class="card-title">Soda (Large)</h5>
+                    <p class="card-text">$3</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            class="form-control w-50 snack-qty"
+                            data-price="3"
+                            data-name="Soda (Large)"
+                        />
+                        <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card h-100">
+                <img src="https://placehold.co/200x200" alt="Fruit Juice" class="card-img-top" />
+                <div class="card-body">
+                    <h5 class="card-title">Fruit Juice</h5>
+                    <p class="card-text">$3</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <input
+                            type="number"
+                            min="0"
+                            value="0"
+                            class="form-control w-50 snack-qty"
+                            data-price="3"
+                            data-name="Fruit Juice"
+                        />
+                        <button class="btn btn-primary btn-sm add-to-cart">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <button class="btn btn-secondary" id="proceed-to-checkout-btn">Proceed to Checkout</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/snacks.js"></script>

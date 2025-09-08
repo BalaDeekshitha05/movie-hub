@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tickets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Basic seat grid styling */
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr); /* 10 seats per row */
+            gap: 10px;
+            margin-top: 20px;
+            max-width: 600px; /* Adjust as needed */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .seat {
+            width: 40px;
+            height: 40px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid #ccc;
+        }
+        .seat.available {
+            background-color: #d4edda; /* Light green */
+            border-color: #28a745;
+        }
+        .seat.selected {
+            background-color: #007bff; /* Blue */
+            color: white;
+            border-color: #007bff;
+        }
+        .seat.booked {
+            background-color: #dc3545; /* Red */
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .screen {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="home.html">MovieHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Movies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sports.html">Sports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="activities.html">Activities</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control me-2" type="search" placeholder="Search movies..." aria-label="Search">
+                    <button class="btn btn-outline-light" type="submit">Search</button>
+                </form>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#">My Bookings</a></li>
+                            <li><a class="dropdown-item" href="#">Profile Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact/Feedback</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <h1 class="text-center mb-4" id="booking-movie-title">Book Tickets for [Movie Title]</h1>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label for="showtime-select" class="form-label">Select Showtime:</label>
+                <select class="form-select" id="showtime-select">
+                    <!-- Showtimes will be loaded by JS -->
+                    <option value="">Select a showtime</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="01:00 PM">01:00 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="theater-select" class="form-label">Select Theater:</label>
+                <select class="form-select" id="theater-select">
+                    <!-- Theaters will be loaded by JS -->
+                    <option value="">Select a theater</option>
+                    <option value="AMC Empire 25">AMC Empire 25</option>
+                    <option value="Regal Union Square">Regal Union Square</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="seat-selection-area" class="card p-4 shadow-sm" style="display: none;">
+            <h4 class="text-center mb-3">Select Your Seats</h4>
+            <div class="screen">Screen This Way</div>
+            <div id="seat-grid" class="seat-grid">
+                <!-- Seats will be rendered here by JS -->
+            </div>
+            <div class="text-center mt-4">
+                <p>Selected Seats: <span id="selected-seats-display">None</span></p>
+                <button class="btn btn-primary btn-lg" id="proceed-to-pay-btn">Proceed to Pay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Number of Seats -->
+    <div class="modal fade" id="seatQuantityModal" tabindex="-1" aria-labelledby="seatQuantityModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="seatQuantityModalLabel">Select Number of Tickets</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="numTickets" class="form-label">Number of Tickets:</label>
+                    <input type="number" class="form-control" id="numTickets" min="1" value="1">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="confirmNumTicketsBtn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/movie_data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Basic booking page logic
+        let selectedMovieId = null;
+        let selectedShowtime = null;
+        let selectedTheater = null;
+        let numTicketsToSelect = 0;
+        let currentlySelectedSeats = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            selectedMovieId = urlParams.get('movieId');
+
+            if (selectedMovieId) {
+                const movie = movies.find(m => m.id === selectedMovieId);
+                if (movie) {
+                    document.getElementById('booking-movie-title').textContent = `Book Tickets for ${movie.title}`;
+                }
+            }
+
+            const seatQuantityModal = new bootstrap.Modal(document.getElementById('seatQuantityModal'));
+
+            document.getElementById('theater-select').addEventListener('change', (event) => {
+                selectedTheater = event.target.value;
+                if (selectedTheater && selectedShowtime) {
+                    seatQuantityModal.show();
+                } else {
+                    document.getElementById('seat-selection-area').style.display = 'none';
+                }
+            });
+
+            document.getElementById('showtime-select').addEventListener('change', (event) => {
+                selectedShowtime = event.target.value;
+                if (selectedTheater && selectedShowtime) {
+                    seatQuantityModal.show();
+                } else {
+                    document.getElementById('seat-selection-area').style.display = 'none';
+                }
+            });
+
+            document.getElementById('confirmNumTicketsBtn').addEventListener('click', () => {
+                numTicketsToSelect = parseInt(document.getElementById('numTickets').value);
+                if (numTicketsToSelect > 0) {
+                    seatQuantityModal.hide();
+                    renderSeatGrid();
+                    document.getElementById('seat-selection-area').style.display = 'block';
+                } else {
+                    alert('Please select at least 1 ticket.');
+                }
+            });
+
+            document.getElementById('seat-grid').addEventListener('click', (event) => {
+                const seatElement = event.target.closest('.seat');
+                if (!seatElement || seatElement.classList.contains('booked')) {
+                    return;
+                }
+
+                const seatNumber = seatElement.dataset.seat;
+
+                if (seatElement.classList.contains('selected')) {
+                    seatElement.classList.remove('selected');
+                    currentlySelectedSeats = currentlySelectedSeats.filter(s => s !== seatNumber);
+                } else {
+                    if (currentlySelectedSeats.length < numTicketsToSelect) {
+                        seatElement.classList.add('selected');
+                        currentlySelectedSeats.push(seatNumber);
+                    } else {
+                        alert(`You can only select ${numTicketsToSelect} seats.`);
+                    }
+                }
+                document.getElementById('selected-seats-display').textContent = currentlySelectedSeats.length > 0 ? currentlySelectedSeats.join(', ') : 'None';
+            });
+
+            document.getElementById('proceed-to-pay-btn').addEventListener('click', () => {
+                if (currentlySelectedSeats.length === numTicketsToSelect && numTicketsToSelect > 0) {
+                    alert(`Proceeding to pay for ${numTicketsToSelect} tickets: ${currentlySelectedSeats.join(', ')}`);
+                    // In a real app, you'd pass this data to the checkout page
+                    window.location.href = `checkout.html?movie=${selectedMovieId}&showtime=${selectedShowtime}&theater=${selectedTheater}&seats=${currentlySelectedSeats.join(',')}`;
+                } else {
+                    alert(`Please select exactly ${numTicketsToSelect} seats.`);
+                }
+            });
+        });
+
+        function renderSeatGrid() {
+            const seatGridContainer = document.getElementById('seat-grid');
+            seatGridContainer.innerHTML = ''; // Clear previous seats
+
+            const rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
+            const seatsPerRow = 10;
+            const bookedSeats = ['A1', 'A2', 'B5', 'C3', 'D8']; // Example booked seats for demo
+
+            rows.forEach(row => {
+                for (let i = 1; i <= seatsPerRow; i++) {
+                    const seatNumber = `${row}${i}`;
+                    const seatDiv = document.createElement('div');
+                    seatDiv.classList.add('seat');
+                    seatDiv.dataset.seat = seatNumber;
+                    seatDiv.textContent = seatNumber;
+
+                    if (bookedSeats.includes(seatNumber)) {
+                        seatDiv.classList.add('booked');
+                    } else {
+                        seatDiv.classList.add('available');
+                    }
+                    seatGridContainer.appendChild(seatDiv);
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                if (!localStorage.getItem('loggedInUser   ')) {
+                    alert('Please login first.');
+                     window.location.href = 'index.html';
+            }
+});
+        }
+    </script>
+</body>
+</html>

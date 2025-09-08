@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activities - Movie Ticket Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="home.html">MovieHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Movies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sports.html">Sports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="activities.html">Activities</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control me-2" type="search" placeholder="Search activities..." aria-label="Search" id="activity-search-input">
+                    <button class="btn btn-outline-light" type="submit">Search</button>
+                </form>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span id="user-display-name">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#">My Bookings</a></li>
+                            <li><a class="dropdown-item" href="#">Profile Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact/Feedback</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4">Now Showing Activities</h1>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label for="location-select" class="form-label">Select Location:</label>
+                <select class="form-select" id="location-select">
+                    <option value="">All Locations</option>
+                    <option value="loc1">New York</option>
+                    <option value="loc2">Los Angeles</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="time-select" class="form-label">Select Time:</label>
+                <select class="form-select" id="time-select">
+                    <option value="">Any Time</option>
+                    <option value="today">Today</option>
+                    <option value="tomorrow">Tomorrow</option>
+                    <option value="this-week">This Week</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="activities-list" class="row">
+            <!-- Activities will be loaded here -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/activities_data.js"></script>
+    <script src="js/app.js"></script>  <!-- Updated for activities -->
+</body>
+</html>
+</content>
+</create_file>
+
+<create_file>
+<path>sports.html</path>
+<content>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports - Movie Ticket Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar Navbar Similar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="home.html">MovieHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Movies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="sports.html">Sports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="activities.html">Activities</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control me-2" type="search" placeholder="Search sports..." aria-label="Search" id="sport-search-input">
+                    <button class="btn btn-outline-light" type="submit">Search</button>
+                </form>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span id="user-display-name">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#">My Bookings</a></li>
+                            <li><a class="dropdown-item" href="#">Profile Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact/Feedback</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4">Sports Events</h1>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label for="location-select" class="form-label">Select Location:</label>
+                <select class="form-select" id="location-select">
+                    <option value="">All Locations</option>
+                    <option value="loc1">New York</option>
+                    <option value="loc2">Los Angeles</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="time-select" class="form-label">Select Time:</label>
+                <select class="form-select" id="time-select">
+                    <option value="">Any Time</option>
+                    <option value="today">Today</option>
+                    <option value="tomorrow">Tomorrow</option>
+                    <option value="this-week">This Week</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="sports-list" class="row">
+            <!-- Sports events will be loaded here -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/sports_data.js"></script>
+    <script src="js/app.js"></script>  <!-- Updated for sports -->
+</body>
+</html>
+</content>
+</create_file>
+
+<create_file>
+<path>contact.html</path>
+<content>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact/Feedback - Movie Ticket Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar Navbar Similar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="home.html">MovieHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Movies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sports.html">Sports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="activities.html">Activities</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control me-2" type="search" placeholder="Search..." aria-label="Search">
+                    <button class="btn btn-outline-light" type="submit">Search</button>
+                </form>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span id="user-display-name">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#">My Bookings</a></li>
+                            <li><a class="dropdown-item" href="#">Profile Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="contact.html">Contact/Feedback</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4">Contact Us / Feedback</h1>
+        <p class="text-center">We'd love to hear from you! Send us your questions or feedback.</p>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <form id="contact-form">
+                    <div class="mb-3">
+                        <label for="contact-name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="contact-name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contact-email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="contact-email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contact-subject" class="form-label">Subject</label>
+                        <input type="text" class="form-control" id="contact-subject" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contact-message" class="form-label">Message</label>
+                        <textarea class="form-control" id="contact-message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+        <img src="https://placehold.co/600x300" alt="Illustration of a customer service representative communicating with clients using digital tools like email and chat interfaces, showcasing helpful and friendly staff in a modern office setting with computer screens and phones" class="img-fluid mt-4">
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>  <!-- Updated for contact -->
+</body>
+</html>
+</content>
+</create_file>
+
+<create_file>
+<path>confirmation.html</path>
+<content>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - Movie Ticket Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar Navbar Similar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="home.html">MovieHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Movies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sports.html">Sports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="activities.html">Activities</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control me-2" type="search" placeholder="Search..." aria-label="Search">
+                    <button class="btn btn-outline-light" type="submit">Search</button>
+                </form>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span id="user-display-name">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#">My Bookings</a></li>
+                            <li><a class="dropdown-item" href="#">Profile Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact/Feedback</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4">Booking Confirmation</h1>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Thank you for your booking!</h5>
+                <p class="card-text" id="booking-details">Your tickets have been booked successfully. Details will be emailed/shown here.</p>
+                <h6>Booking ID: <span id="booking-id">123456</span></h6>
+                <button class="btn btn-info me-2" id="send-to-phone-btn">Send to Phone</button>
+                <button class="btn btn-info" id="send-to-email-btn">Send to Email</button>
+                <button class="btn btn-secondary mt-3" id="back-to-home-btn">Back to Home</button>
+            </div>
+        </div>
+        <img src="https://placehold.co/600x300" alt="Celebration scene with confetti and fireworks, showing a happy family or group cheering with tickets in hand, festive atmosphere in a modern theater lobby with bright lights and smiles" class="img-fluid mt-4">
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>  <!-- Updated for confirmation -->
+</body>
+</html>
+</content>
+</create_file>
+
+<create_file>
+<path>checkout.html</path>
+<content>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Movie Ticket Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar Navbar Similar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="home.html">MovieHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Movies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sports.html">Sports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="activities.html">Activities</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control me-2" type="search" placeholder="Search..." aria-label="Search">
+                    <button class="btn btn-outline-light" type="submit">Search</button>
+                </form>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span id="user-display-name">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#">My Bookings</a></li>
+                            <li><a class="dropdown-item" href="#">Profile Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact/Feedback</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4">Checkout</h1>
+        <div class="row">
+            <div class="col-md-8">
+                <h3>Snacks & Beverages</h3>
+                <div id="snacks-list">
+                    <div class="snack-item">
+                        <span>Popcorn (Large)</span>
+                        <span>$5</span>
+                        <input type="number" min="0" value="0" id="popcorn-qty">
+                    </div>
+                    <div class="snack-item">
+                        <span>Soda (Large)</span>
+                        <span>$3</span>
+                        <input type="number" min="0" value="0" id="soda-qty">
+                    </div>
+                    <div class="snack-item">
+                        <span>Nachos</span>
+                        <span>$4</span>
+                        <input type="number" min="0" value="0" id="nachos-qty">
+                    </div>
+                </div>
+                <button class="btn btn-secondary mt-3" id="skip-snacks-btn">Skip Snacks</button>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Order Summary</h5>
+                        <p id="order-summary">Calculating...</p>
+                        <button class="btn btn-success w-100" id="proceed-to-payment-btn">Proceed to Payment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal for Payment -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contactModalLabel">Contact Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="contact-form">
+                        <div class="mb-3">
+                            <label for="contactName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="contactName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="contactEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactPhone" class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="contactPhone" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/checkout.js"></script>  <!-- New JS for checkout -->
+</body>
+</html>
+</content>
+</create_file>
+
+<create_file>
+<path>css/style.css</path>
+<content>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.movie-poster, .event-poster {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+}
+
+.movie-poster img, .event-poster img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.movie-poster:hover, .event-poster:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.movie-poster .p-2, .event-poster .p-2 {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    padding: 10px;
+}
+
+.movie-poster h5, .event-poster h5 {
+    font-size: 1rem;
+    margin-bottom: 0;
+    text-align: center;
+    color: #333;
+}
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.seat {
+    width: 40px;
+    height: 40px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid #ccc;
+}
+
+.seat.available {
+    background-color: #d4edda;
+    border-color: #28a745;
+}
+
+.seat.selected {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.seat.booked {
+    background-color: #dc3545;
+    color: white;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.screen {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.snack-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.snack-item input {
+    max-width: 60px;
+}
+</content>
+</create_file>
+
+<create_file>
+<path>js/activities_data.js</path>
+<content>
+const activities = [
+    {
+        id: 'a1',
+        name: 'Broadway Show: Hamilton',
+        poster: 'https://placehold.co/300x450',
+        description: 'Experience the acclaimed musical Hamilton, a story of America\'s founding father Alexander Hamilton.',
+        location: 'New York',
+        date: '2023-10-01',
+        time: '7:00 PM',
+        price: '$150'
+    },
+    {
+        id: 'a2',
+        name: 'Concert: Taylor Swift',
+        poster: 'https://placehold.co/300x450',
+        description: 'Join the pop sensation Taylor Swift for an unforgettable night of music and hits.',
+        location: 'Los Angeles',
+        date: '2023-10-05',
+        time: '8:00 PM',
+        price: '$200'
+    }
+];
+</content>
+</create_file>
+
+<create_file>
+<path>js/sports_data.js</path>
+<content>
+const sportsEvents = [
+    {
+        id: 's1',
+        name: 'Football: NY Giants vs. Dolphins',
+        poster: 'https://placehold.co/300x450',
+        description: 'Catch the intense NFL action as the New York Giants face off against the Miami Dolphins.',
+        location: 'New York',
+        date: '2023-10-01',
+        time: '1:00 PM',
+        price: '$80'
+    },
+    {
+        id: 's2',
+        name: 'Basketball: Lakers vs. Warriors',
+        poster: 'https://placehold.co/300x450',
+        description: 'Watch the NBA showdown between the Los Angeles Lakers and the Golden State Warriors.',
+        location: 'Los Angeles',
+        date: '2023-10-05',
+        time: '7:00 PM',
+        price: '$120'
+    }
+];
+</content>
+</create_file>
+
+<create_file>
+<path>js/checkout.js</path>
+<content>
+document.addEventListener('DOMContentLoaded', () => {
+    // Check auth
+    if (!localStorage.getItem('loggedInUser')) {
+        window.location.href = 'index.html';
+    }
+
+    const orderSummary = document.getElementById('order-summary');
+    const snacksList = document.getElementById('snacks-list');
+
+    // Update order summary dynamically
+    const updateSummary = () => {
+        // Mock calculation; in real app, integrate with session data
+        let total = 20; // Base ticket price
+        const popcorn = parseInt(document.getElementById('popcorn-qty').value) * 5;
+        const soda = parseInt(document.getElementById('soda-qty').value) * 3;
+        const nachos = parseInt(document.getElementById('nachos-qty').value) * 4;
+        total += popcorn + soda + nachos;
+        orderSummary.innerHTML = `
+            Movie: Avengers: Endgame<br>
+            Showtime: 10:00 AM<br>
+            Theater: AMC Empire 25<br>
+            Seats: A1, A2<br>
+            Tickets: 2 x $10 = $20<br>
+            Popcorn: $${popcorn}<br>
+            Soda: $${soda}<br>
+            Nachos: $${nachos}<br>
+            <strong>Total: $${total}</strong>
+        `;
+    };
+
+    snacksList.addEventListener('change', updateSummary);
+    updateSummary();
+
+    document.getElementById('skip-snacks-btn').addEventListener('click', () => {
+        proceedToConfirmation();
+    });
+
+    document.getElementById('proceed-to-payment-btn').addEventListener('click', () => {
+        new bootstrap.Modal(document.getElementById('contactModal')).show();
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', e => {
+        e.preventDefault();
+        bootstrap.Modal.getInstance(document.getElementById('contactModal')).hide();
+        proceedToConfirmation();
+    });
+
+    const proceedToConfirmation = () => {
+        window.location.href = 'confirmation.html';
+    };
+});
+</content>
+</create_file>
+
+<attempt_completion>
+<attempt_completion>
+**Note:** I've provided the code for all the requested HTML files, the style.css, and the new/updated JS files (activities_data.js, sports_data.js, and checkout.js). The existing JS files like app.js and auth.js are not fully rewritten here as they were provided earlier. You can update them similarly to handle sports and activities by adding rendering functions for sportsEvents and activities, using the new data files.
+</attempt_completion>

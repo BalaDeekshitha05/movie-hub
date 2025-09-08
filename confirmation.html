@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking Confirmation - Movie Ticket Booking</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Additional styles for responsiveness and feedback */
+    #confirmation-message {
+      margin-top: 1rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="home.html">MovieHub</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="home.html">Movies</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="sports.html">Sports</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="activities.html">Activities</a>
+          </li>
+        </ul>
+        <form class="d-flex me-3">
+          <input
+            class="form-control me-2"
+            type="search"
+            placeholder="Search..."
+            aria-label="Search"
+          />
+          <button class="btn btn-outline-light" type="submit">Search</button>
+        </form>
+        <ul class="navbar-nav">
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="navbarDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <span id="user-display-name">User </span>
+            </a>
+            <ul
+              class="dropdown-menu dropdown-menu-end"
+              aria-labelledby="navbarDropdown"
+            >
+              <li><a class="dropdown-item" href="#">My Bookings</a></li>
+              <li><a class="dropdown-item" href="#">Profile Settings</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="#" id="logout-btn">Logout</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact/Feedback</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container my-5">
+    <h1 class="text-center mb-4">Booking Confirmation</h1>
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Thank you for your booking!</h5>
+        <p class="card-text" id="booking-details">
+          Your tickets have been booked successfully. Details will be emailed/shown here.
+        </p>
+        <h6>Booking ID: <span id="booking-id">123456</span></h6>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button class="btn btn-info flex-grow-1 flex-md-grow-0" id="send-to-phone-btn" type="button">
+            Send to Phone
+          </button>
+          <button class="btn btn-info flex-grow-1 flex-md-grow-0" id="send-to-email-btn" type="button">
+            Send to Email
+          </button>
+          <button class="btn btn-secondary flex-grow-1 flex-md-grow-0" id="back-to-home-btn" type="button">
+            Back to Home
+          </button>
+        </div>
+        <div id="confirmation-message" class="alert alert-success mt-3" role="alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+  ></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const sendToPhoneBtn = document.getElementById("send-to-phone-btn");
+      const sendToEmailBtn = document.getElementById("send-to-email-btn");
+      const backToHomeBtn = document.getElementById("back-to-home-btn");
+      const confirmationMessage = document.getElementById("confirmation-message");
+
+      // Helper to show temporary confirmation messages
+      function showMessage(message) {
+        confirmationMessage.textContent = message;
+        confirmationMessage.style.display = "block";
+        setTimeout(() => {
+          confirmationMessage.style.display = "none";
+          confirmationMessage.textContent = "";
+        }, 3000);
+      }
+
+      sendToPhoneBtn.addEventListener("click", () => {
+        // Simulate sending booking details to phone
+        showMessage("Booking details sent to your phone!");
+      });
+
+      sendToEmailBtn.addEventListener("click", () => {
+        // Simulate sending booking details to email
+        showMessage("Booking details sent to your email!");
+      });
+
+      backToHomeBtn.addEventListener("click", () => {
+        // Navigate back to home page
+        window.location.href = "home.html";
+      });
+    });
+  </script>
+</body>
+</html>
